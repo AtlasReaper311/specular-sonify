@@ -6,7 +6,10 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
+  checks: read
   contents: read
+  pull-requests: read
 
 concurrency:
   group: ${{ github.repository }}-deploy-${{ github.ref }}
@@ -14,7 +17,7 @@ concurrency:
 
 jobs:
   deploy:
-    uses: AtlasReaper311/atlas-infra/.github/workflows/deploy-worker.yml@6c3cb66b1c1c7af0d887811991c6ca8a4d65371e # atlas-infra explicit top-level production targeting
+    uses: AtlasReaper311/atlas-infra/.github/workflows/deploy-worker.yml@c129326d68fcec0481eb475c4b101d6a3ffe7eb7 # atlas-infra production publish gate
     with:
       worker_name: specular-sonify
       run_tests: true

@@ -1,8 +1,9 @@
 name: Deploy
 
+# A push or merge to main runs CI and does not start this workflow.
+# Production publish is workflow_dispatch.
+
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +18,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     uses: AtlasReaper311/atlas-infra/.github/workflows/deploy-worker.yml@c129326d68fcec0481eb475c4b101d6a3ffe7eb7 # atlas-infra production publish gate
     with:
       worker_name: specular-sonify

@@ -56,6 +56,8 @@ function starts(text, event, ref) {
   return rule(event, ref);
 }
 
+const GATE_REF = "d1b1b308301c1413788a201bbcc128e117495f8d";
+
 function usesPublishGate(text) {
   return (
     text.includes("require_publish_checks.py") ||
@@ -64,9 +66,26 @@ function usesPublishGate(text) {
   );
 }
 
-test("a valid production publish is allowed", () => {
+function explicitPublish(text) {
+  const jobsAt = text.indexOf("\njobs:\n");
+  const trigger = jobsAt < 0 ? "" : text.slice(0, jobsAt);
+  const dispatchOnly = !/^ {2}push:/m.test(trigger);
+  return (
+    starts(text, "workflow_dispatch", "main") &&
+    !starts(text, "push", "main") &&
+    dispatchOnly &&
+    text.includes(`ref: ${GATE_REF}`) &&
+    text.includes('ATLAS_PUBLISH_WAIT_SECONDS: "1800"') &&
+    text.includes("timeout-minutes: 35") &&
+    text.includes("require_publish_checks.py") &&
+    text.includes("decision != 'publish'")
+  );
+}
+
+test("a valid explicit publish is allowed", () => {
   assert.equal(starts(source, "workflow_dispatch", "main"), true);
   assert.equal(usesPublishGate(source), true);
+  assert.equal(explicitPublish(source), true);
 });
 
 test("a push to main is refused", () => {
@@ -99,4 +118,40 @@ test("a push-to-main workflow is detected", () => {
   ].join("\n");
   assert.equal(starts(invalid, "push", "main"), true);
   assert.equal(starts(source, "push", "main"), false);
+  assert.equal(explicitPublish(invalid), false);
+});
+
+test("an invalid explicit publish is refused", () => {
+  const oldPin = [
+    "on:",
+    "  workflow_dispatch:",
+    "jobs:",
+    "  deploy:",
+    "    if: ${{ github.event_name == 'workflow_dispatch' }}",
+    "    uses: AtlasReaper311/atlas-infra/.github/workflows/deploy-worker.yml@c129326d68fcec0481eb475c4b101d6a3ffe7eb7",
+    "",
+  ].join("\n");
+  const waitOnPush = [
+    "on:",
+    "  push:",
+    "    branches: [main]",
+    "  workflow_dispatch:",
+    "jobs:",
+    "  checks-passed:",
+    "    timeout-minutes: 35",
+    "    steps:",
+    "      - name: Decide whether production can publish",
+    "        env:",
+    '          ATLAS_PUBLISH_WAIT_SECONDS: "1800"',
+    "        run: python3 .atlas-publish-gate/scripts/require_publish_checks.py",
+    "      - name: Block a publish whose checks have not passed",
+    "        if: ${{ steps.decide.outputs.decision != 'publish' }}",
+    "        with:",
+    `          ref: ${GATE_REF}`,
+    "",
+  ].join("\n");
+  assert.equal(starts(oldPin, "workflow_dispatch", "main"), true);
+  assert.equal(explicitPublish(oldPin), false);
+  assert.equal(explicitPublish(waitOnPush), false);
+  assert.equal(explicitPublish(source), true);
 });

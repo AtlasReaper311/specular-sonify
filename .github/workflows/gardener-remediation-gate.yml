@@ -13,9 +13,9 @@ concurrency:
 
 jobs:
   gardener:
-    uses: AtlasReaper311/atlas-gardener/.github/workflows/gardener-automerge-gate.yml@3939393a1f202f6e755c0c1f8e888f0d7ca27f4c
+    uses: AtlasReaper311/atlas-gardener/.github/workflows/gardener-automerge-gate.yml@46e4679099fa4b7aaba92acea18452b30d7680fc
     permissions:
-      contents: write
+      contents: read
       pull-requests: write
       checks: read
       statuses: read

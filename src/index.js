@@ -19,7 +19,8 @@
  * handler. See README for the coverage table.
  */
 
-import { handleMeta } from "./_meta.js";
+import { corsHeaders as kitCorsHeaders, parseOrigins } from "./kit/cors.js";
+import { handleMeta } from "./kit/meta.js";
 
 /** Written by specular-edge; this Worker only ever reads it. */
 const KV_KEY = "specular:last-known-good:v1";
@@ -91,19 +92,17 @@ const META = {
 /** Build CORS headers for an allowlisted browser origin (same pattern
  *  as specular-edge, same ALLOWED_ORIGINS shape). */
 function corsHeaders(request, env) {
-  const origin = request.headers.get("origin");
-  const headers = { vary: "origin" };
-  if (!origin) return headers;
-  const allowed = (env.ALLOWED_ORIGINS || "")
-    .split(",")
-    .map((entry) => entry.trim())
-    .filter(Boolean);
-  if (allowed.includes(origin)) {
-    headers["access-control-allow-origin"] = origin;
-    headers["access-control-allow-methods"] = "GET, OPTIONS";
-    headers["access-control-allow-headers"] = "content-type";
-    headers["access-control-max-age"] = "86400";
-  }
+  const headers = kitCorsHeaders(request, {
+    allowedOrigins: parseOrigins(env.ALLOWED_ORIGINS),
+    methods: "GET, OPTIONS",
+    allowHeaders: "content-type",
+    maxAge: 86400,
+    // Unlisted origins get Vary only, exactly as before the kit.
+    onlyWhenAllowed: true,
+  });
+  // The kit sends "Vary: Origin"; this Worker's contract tests and live
+  // responses have always carried the lowercase value, so keep it as is.
+  headers.Vary = "origin";
   return headers;
 }
 

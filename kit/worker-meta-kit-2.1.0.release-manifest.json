@@ -1,0 +1,80 @@
+{
+  "distribution_model": "github-template-and-vendored-source-files",
+  "files": [
+    {
+      "bytes": 6,
+      "path": "VERSION",
+      "sha256": "c89b87c262e9d5ffd20e73aac74a1772adcc9f5a21682cc33adcf5086e5fef5c"
+    },
+    {
+      "bytes": 7841,
+      "path": "README.md",
+      "sha256": "b0c5a513ad8c69f41067d9cebbd7ecb31c17b2557c1acdea21aaedc17fa230f1"
+    },
+    {
+      "bytes": 1069,
+      "path": "LICENSE",
+      "sha256": "7aa46253891e42b4d1abe7ed4bfe2759560b7645c6d09ffad142ab8d7e7d6391"
+    },
+    {
+      "bytes": 531,
+      "path": "package.json",
+      "sha256": "61b117ddd9f98b68d3d9fa783d69ac0beb79f1cf33515937dd38e09a887f7ca3"
+    },
+    {
+      "bytes": 171,
+      "path": "package-lock.json",
+      "sha256": "f3fdf70485be8f0858b453dae012e35811e60e4e2eb0e74dde6d16af31e3f57b"
+    },
+    {
+      "bytes": 2114,
+      "path": "wrangler.toml",
+      "sha256": "a09e747f7dbc98aa3d2a519cd4b694bf9c1c2a2b96ac0443f8148ab0f32fec41"
+    },
+    {
+      "bytes": 2404,
+      "path": "scripts/verify_vendored.py",
+      "sha256": "b5a21e7e893da97d067154cf1ef1cbae1ffba8d8fd7967557a12f61895deae00"
+    },
+    {
+      "bytes": 4494,
+      "path": "docs/adapting-the-sink.md",
+      "sha256": "c48a8caddd3785b47cadc013374fd9999982cc61e9fdb3fe99c391854f6af242"
+    },
+    {
+      "bytes": 3237,
+      "path": "docs/adopting-v2.md",
+      "sha256": "ee8f402bfe72aa0dd586ee2257761d3d935e0137097a74792efbb45e3d937317"
+    },
+    {
+      "bytes": 4681,
+      "path": "src/auth.js",
+      "sha256": "d0b8a8998814d20494c2ddb9decc77af5e9e3f8f4e5d069b2806899413ca898e"
+    },
+    {
+      "bytes": 3889,
+      "path": "src/cors.js",
+      "sha256": "1a96fcc4b189267d8d7fa213857bed8646f617740be0764406da161641ed8fff"
+    },
+    {
+      "bytes": 6048,
+      "path": "src/envelope.js",
+      "sha256": "e4c236c807475650df8b56723cdd5bcafdcc9a6466834938fa11d63ecaee5960"
+    },
+    {
+      "bytes": 4756,
+      "path": "src/index.js",
+      "sha256": "8c1a98d32b723b0ed3601c53a5e47384a6791caf92b1dd34ef44c143aeac9d49"
+    },
+    {
+      "bytes": 3027,
+      "path": "src/meta.js",
+      "sha256": "e484b17e2f68e85651de9f8fb40ba9acdfe4bdc2f38f6ad7cc756730df0a3db9"
+    }
+  ],
+  "package": "worker-meta-kit",
+  "registry_publish": false,
+  "release_tag": "v2.1.0",
+  "schema_version": "atlas-release-artifact/v1",
+  "version": "2.1.0"
+}

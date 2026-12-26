@@ -1,3 +1,4 @@
+import { corsHeaders as kitCorsHeaders, parseOrigins } from "./kit/cors.js";
 import worker, {
   deriveEstate,
   deriveServices,
@@ -9,19 +10,17 @@ const DEFAULT_PUBLIC_API_BASE = "https://api.atlas-systems.uk/v1";
 const VALID_STATUSES = new Set(["healthy", "degraded", "down", "unknown"]);
 
 function corsHeaders(request, env) {
-  const origin = request.headers.get("origin");
-  const headers = { vary: "origin" };
-  if (!origin) return headers;
-  const allowed = (env.ALLOWED_ORIGINS || "")
-    .split(",")
-    .map((entry) => entry.trim())
-    .filter(Boolean);
-  if (allowed.includes(origin)) {
-    headers["access-control-allow-origin"] = origin;
-    headers["access-control-allow-methods"] = "GET, OPTIONS";
-    headers["access-control-allow-headers"] = "content-type";
-    headers["access-control-max-age"] = "86400";
-  }
+  const headers = kitCorsHeaders(request, {
+    allowedOrigins: parseOrigins(env.ALLOWED_ORIGINS),
+    methods: "GET, OPTIONS",
+    allowHeaders: "content-type",
+    maxAge: 86400,
+    // Unlisted origins get Vary only, exactly as before the kit.
+    onlyWhenAllowed: true,
+  });
+  // The kit sends "Vary: Origin"; this Worker's contract tests and live
+  // responses have always carried the lowercase value, so keep it as is.
+  headers.Vary = "origin";
   return headers;
 }
 

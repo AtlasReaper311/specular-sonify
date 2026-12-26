@@ -32,12 +32,16 @@ jobs:
 
       - name: Parse Worker modules
         run: |
-          node --check src/_meta.js
+          node --check src/kit/meta.js
+          node --check src/kit/cors.js
           node --check src/index.js
           node --check src/observability-entry.js
 
       - name: Test evidence derivation
         run: npm test
+
+      - name: Verify vendored worker-meta-kit files
+        run: python3 scripts/verify_vendored.py --manifest kit/worker-meta-kit-2.1.0.release-manifest.json --dir src/kit --file meta.js --file cors.js
 
       - name: Validate the read-only Worker configuration
         run: |
